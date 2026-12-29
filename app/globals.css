@@ -107,3 +107,5 @@ h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.1; letter-spacing: -.
   .footer { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.external-arrow { flex: 0 0 auto; }

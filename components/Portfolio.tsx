@@ -1,7 +1,11 @@
 import { copy, links, type Locale } from "@/content/portfolio";
 
+function ExternalArrow() {
+  return <svg className="external-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
 function External({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
-  return <a href={href} className={className}>{children} <span aria-hidden="true">↗</span></a>;
+  return <a href={href} className={className}>{children} <ExternalArrow /></a>;
 }
 
 export default function Portfolio({ locale }: { locale: Locale }) {
@@ -36,12 +40,12 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           </div>
           <aside className="hero-note">
             <p className="label">01 / {t.topic}</p>
-            <a href="#round1" className="current-project"><span className="status-dot" />{t.note} <span aria-hidden="true">↘</span></a>
+            <a href="#round1" className="current-project"><span className="status-dot" />{t.note} <span aria-hidden="true">↓</span></a>
           </aside>
         </section>
         <section id="work" className="section" aria-labelledby="work-title">
           <div className="section-head">
-            <p className="section-index">01 / WORK</p>
+            <p className="section-index">01 / {locale === "pt" ? "PROJETOS" : "WORK"}</p>
             <div><h2 id="work-title">{t.workHeading}</h2><p>{t.workDescription}</p></div>
           </div>
           <article id="round1" className="case featured" aria-labelledby="round1-title">
@@ -79,16 +83,16 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           </article>
         </section>
         <section id="focus" className="section" aria-labelledby="focus-title">
-          <div className="section-head"><p className="section-index">02 / FOCUS</p><div><h2 id="focus-title">{t.focusHeading}</h2><p>{t.focusDescription}</p></div></div>
+          <div className="section-head"><p className="section-index">02 / {locale === "pt" ? "FOCO" : "FOCUS"}</p><div><h2 id="focus-title">{t.focusHeading}</h2><p>{t.focusDescription}</p></div></div>
           <div className="focus-list">{t.focus.map(([heading, desc], i) => <div key={heading}><span className="label">0{i + 1}</span><h3>{heading}</h3><p>{desc}</p></div>)}</div>
           <p className="learning-note">{t.learningNote}</p>
         </section>
         <section id="contact" className="section contact" aria-labelledby="contact-title">
-          <p className="section-index">03 / CONTACT</p><h2 id="contact-title">{t.contactHeading}</h2><p>{t.contact}</p>
+          <p className="section-index">03 / {locale === "pt" ? "CONTATO" : "CONTACT"}</p><h2 id="contact-title">{t.contactHeading}</h2><p>{t.contact}</p>
           <div className="hero-actions"><External href={links.linkedin} className="primary">LinkedIn</External><External href={links.github}>GitHub</External></div>
         </section>
       </main>
-      <footer className="footer"><span>Luiz Henrique Matos</span><span>{t.foot}</span><a href="#main">↑</a></footer>
+      <footer className="footer"><span>Luiz Henrique Matos</span><span>{t.foot}</span><a href="#main" aria-label={locale === "pt" ? "Voltar ao início" : "Back to top"}>↑</a></footer>
     </>
   );
 }
