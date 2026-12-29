@@ -22,3 +22,17 @@ test("internal sections and language destinations exist", () => {
   }
   for (const locale of ["/en/", "/pt/"]) assert.ok(component.includes('href="' + locale + '"'));
 });
+
+test("Vercel builds the exported directory and redirects only the old host", () => {
+  const vercel = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
+  assert.equal(vercel.outputDirectory, "out");
+  assert.equal(vercel.installCommand, "npm ci");
+  const redirect = vercel.redirects[0];
+  assert.equal(redirect.source, "/:path*");
+  assert.equal(redirect.destination, "https://luizmatos.vercel.app/:path*");
+  const pattern = new RegExp("^" + redirect.has[0].value + "$");
+  assert.ok(pattern.test("curriculo-ten-alpha.vercel.app"));
+  assert.ok(!pattern.test("luizmatos.vercel.app"));
+  assert.ok(!pattern.test("curriculo-preview.vercel.app"));
+  assert.equal(redirect.permanent, true);
+});

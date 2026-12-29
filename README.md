@@ -10,8 +10,10 @@ Use Node.js 20+.
 npm ci
 npm run dev
 npm test
-npm run typecheck
 npm run build
+npm run typecheck
+npx playwright-core install chromium
+npm run test:e2e
 ```
 
 The English edition is available at `/` and `/en/`; Brazilian Portuguese at `/pt/`. The static output is generated in `out/`. Serve that directory using a static web host. The old `/projects/`, `/about/` and `/contact/` paths link to the corresponding sections.
@@ -23,7 +25,7 @@ The English edition is available at `/` and `/en/`; Brazilian Portuguese at `/pt
 
 Round1 links point to the released source commit and its passing CI run. Its audio workflow is described as a beta, with field testing outstanding. PayGate is labeled a documented prototype because the public repo does not yet contain implementation or reproducible benchmark results.
 
-This branch is a review candidate; metadata uses noindex until publication is approved. The previous template is retained in Git history, not in the public navigation.
+Production uses https://luizmatos.vercel.app/ as the canonical domain. The old curriculo-ten-alpha.vercel.app domain is preserved and redirects to the canonical host with its path and query. The Vercel configuration explicitly builds and serves the static output from out/. Preview builds are noindex; only VERCEL_ENV=production enables indexing. Legacy routes stay noindex. The previous template is retained in Git history, not in the public navigation.
 
 ## Design
 
